@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bike Sales Test</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial;background:#f2f2f2;text-align:center;}
+#box{width:1000px;margin:auto;background:white;padding:20px;border-radius:10px;}
+.option{display:block;margin:8px;text-align:left;font-size:16px;}
+button{padding:10px 20px;margin:10px;}
+canvas{max-width:800px;margin:20px auto;}
+</style>
+</head>
+
+<body>
+<div id="box">
+
+<h2>Bike Sales Analysis</h2>
+<p><b>Direction:</b> Study the following bar chart carefully and answer the questions given beside.</p>
+<p>The following stacked bar chart gives the information about the sale of five bikes for the period of five consecutive years. Sales (in thousands)</p>
+
+<canvas id="chart"></canvas>
+
+<form>
+
+<div class="q">
+<p><b>11.</b> By what percent is the average annual sales of Pulsar for the given period more than the sales of TVS Apache in 2017?</p>
+<label class="option"><input type="radio" name="q11"> 64.02%</label>
+<label class="option"><input type="radio" name="q11"> 64%</label>
+<label class="option"><input type="radio" name="q11"> 39.02%</label>
+<label class="option"><input type="radio" name="q11"> 40.02%</label>
+<label class="option"><input type="radio" name="q11"> None of these</label>
+</div>
+
+<div class="q">
+<p><b>12.</b> If it is expected that the sales of Pulsar will be increased by 25% from 2017 to 2018, and the sales of Active will be increased by 30% from 2017 to 2018 and the sales of every other bikes will be decreased by 10% for this period then how many bikes will be sold in 2018? (If expectations come true)</p>
+<label class="option"><input type="radio" name="q12"> 236400</label>
+<label class="option"><input type="radio" name="q12"> 226500</label>
+<label class="option"><input type="radio" name="q12"> 246500</label>
+<label class="option"><input type="radio" name="q12"> 218500</label>
+<label class="option"><input type="radio" name="q12"> None of these</label>
+</div>
+
+<div class="q">
+<p><b>13.</b> The total sales of Splendor plus for the given five years is what percent of the total sales of Pulsar for the given five years?</p>
+<label class="option"><input type="radio" name="q13"> 105.88%</label>
+<label class="option"><input type="radio" name="q13"> 106.87%</label>
+<label class="option"><input type="radio" name="q13"> 104.78%</label>
+<label class="option"><input type="radio" name="q13"> 104.88%</label>
+<label class="option"><input type="radio" name="q13"> 104.82%</label>
+</div>
+
+<div class="q">
+<p><b>14.</b> For how many years the average annual sales of Yamaha FZ for the given period is less than the sales of Activa in any of the given year?</p>
+<label class="option"><input type="radio" name="q14"> 1</label>
+<label class="option"><input type="radio" name="q14"> 2</label>
+<label class="option"><input type="radio" name="q14"> 3</label>
+<label class="option"><input type="radio" name="q14"> 4</label>
+<label class="option"><input type="radio" name="q14"> 5</label>
+</div>
+
+<br>
+<button type="button" onclick="submitQuiz()">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+
+new Chart(document.getElementById("chart"),{
+type:"bar",
+data:{
+labels:["2013","2014","2015","2016","2017"],
+datasets:[
+{label:"Activa",data:[20,30,10,35,55],stack:"a"},
+{label:"Splendor +",data:[50,40,45,35,45],stack:"a"},
+{label:"Pulsar",data:[30,50,35,30,60],stack:"a"},
+{label:"Yamaha FZ",data:[30,20,20,25,30],stack:"a"},
+{label:"TVS Apache",data:[60,10,40,50,25],stack:"a"}
+]
+},
+options:{
+responsive:true,
+scales:{x:{stacked:true},y:{stacked:true}}
+}
+});
+
+function submitQuiz(){
+document.body.innerHTML=`<h2>Test Submitted</h2>`;
+}
+
+</script>
+
+</body>
+</html>
